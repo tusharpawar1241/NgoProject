@@ -1,0 +1,7 @@
+{
+  "name": "SocialImpact Hub",
+  "description": "A high-trust connectivity platform for verified NGOs and volunteers to discover and manage social impact opportunities.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
