@@ -196,7 +196,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     } catch (error: any) {
       console.error("Login error:", error);
-      login(role); 
+      setError("Google login failed. You can retry or continue in Demo Mode.");
+      setIsDemoMode(true);
+
+      const fallbackUser: User = {
+        id: role === UserRole.VOLUNTEER ? 'vol_1' : 'demo_ngo_1',
+        name: role === UserRole.VOLUNTEER ? 'Alex Volunteer' : 'NGO Partner',
+        email: role === UserRole.VOLUNTEER ? 'alex@volunteer.com' : 'partner@impact.org',
+        role,
+        avatar: role === UserRole.VOLUNTEER
+          ? 'https://ui-avatars.com/api/?name=Alex&background=random'
+          : 'https://ui-avatars.com/api/?name=NGO&background=6366f1&color=fff',
+        isVerified: role === UserRole.NGO,
+        skills: role === UserRole.VOLUNTEER ? ['Social Media', 'Content Writing'] : [],
+        interests: [],
+        location: 'New York, NY',
+        regNumber: role === UserRole.NGO ? 'NGO-882-2024' : undefined
+      };
+
+      localStorage.setItem('demo_user', JSON.stringify(fallbackUser));
+      setUser(fallbackUser);
     }
   };
 
@@ -221,8 +240,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const addApplication = async (app: Application) => {
-    // Optimistic Update
+    const alreadyApplied = applications.some(
+      existing => existing.opportunityId === app.opportunityId && existing.volunteerId === app.volunteerId
+    );
+    if (alreadyApplied) return;
+
+    // Optimistic Update with duplicate guard
     setApplications(prev => [app, ...prev]);
+    setOpportunities(prev =>
+      prev.map(opp =>
+        opp.id === app.opportunityId
+          ? { ...opp, applicantsCount: (opp.applicantsCount || 0) + 1 }
+          : opp
+      )
+    );
 
     if (isDemoMode || !db) return;
     

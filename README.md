@@ -1,139 +1,149 @@
-ImpactBridge
-Connecting Volunteers, NGOs & Fundraising in One Flow
-Overview
+# SocialImpact Hub
+### Connecting Volunteers, NGOs, and Measurable Impact
 
-ImpactBridge is a web platform that connects NGOs with skilled volunteers and transforms their completed work into structured fundraising campaigns.
+<p align="left">
+  <b>SocialImpact Hub</b> is a collaborative platform where NGOs discover skilled volunteers, volunteers find meaningful opportunities, and every contribution can be tracked as real-world impact.
+</p>
 
-Most platforms today either:
+<p align="left">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white">
+  <img alt="Firebase Ready" src="https://img.shields.io/badge/Firebase-Ready-FFCA28?logo=firebase&logoColor=black">
+  <img alt="Demo Mode" src="https://img.shields.io/badge/Offline-Demo%20Mode-7C3AED">
+</p>
 
-Help NGOs find volunteers, or
+---
 
-Help NGOs raise funds
+## Why this project?
 
-We combine both into a single flow:
-Volunteer work becomes the foundation of a stronger fundraising campaign.
+Most platforms focus on only one side of social good:
+- volunteer discovery
+- or fundraising workflows
 
-❗ Problem
-NGOs commonly face two issues:
-Difficulty finding skilled volunteers for specific tasks
-Fundraising campaigns that lack strong storytelling and engagement
-Currently, these processes are disconnected. Volunteer efforts are rarely used as leverage for fundraising growth.
+**SocialImpact Hub combines both journeys** into a continuous impact loop:
 
-💡 Our Approach
-We built a platform that:
-Matches NGOs with suitable volunteers
-Records completed contributions
-Converts project outcomes into structured campaign drafts
-Displays measurable impact through a dashboard
-The goal is to create a continuous impact loop instead of isolated efforts.
+`Opportunity posted -> Volunteer applies -> Contribution recorded -> Impact surfaced`
 
-🔁 Platform Flow
-Below is the end-to-end workflow of the system:
+This helps NGOs not just recruit help, but also build stronger impact narratives.
 
-        NGO Posts Project
-                ↓
-      Volunteer Matching Engine
-                ↓
-        Volunteer Assignment
-                ↓
-       Task Completion Logged
-                ↓
-     Campaign Draft Generation
-                ↓
-        Impact Dashboard View
+---
 
-🖥️ Application Structure
-1️⃣ Home Dashboard
-Platform stats overview
-Active projects
-Volunteers onboarded
-Campaign summaries
+## Core Features
 
-2️⃣ NGO Project Submission
-NGOs provide:
-Project title
-Description
-Skills required
-Fundraising goal
+### For Volunteers
+- Browse and filter verified opportunities by cause area
+- View AI-assisted opportunity match scores
+- Apply quickly and track application status
+- Maintain a visible portfolio of contributions and certificates
 
-3️⃣ Volunteer Matching
-Displays volunteers based on skill similarity
-Match score calculation
-Assignment functionality
-(Currently rule-based logic. AI enhancement planned.)
+### For NGOs
+- Post new opportunities with skills, duration, and deadlines
+- Review applicants and approve/reject in one place
+- Track organization-level metrics in a dashboard
+- Manage profile, verification status, and opportunity pipeline
 
-4️⃣ Campaign Draft Generator
-Converts project + volunteer contribution into:
-Campaign headline
-Fundraising description
-Social sharing text
-(Currently structured template-based generation. AI-powered storytelling planned in next phase.)
+### Platform Experience
+- Firebase auth/data integration (when configured)
+- Automatic fallback to local persistent demo mode
+- Responsive, modern UI with clear role-based navigation
 
-5️⃣ Impact Dashboard
-Displays:
-Volunteer hours
-Project reach
-Fundraising goal vs progress (simulated)
-Impact summary
+---
 
-🧠 AI Roadmap (Planned Enhancements)
-The current version uses structured logic and templates.
-Upcoming AI integrations include:
-Intelligent volunteer-project matching
-AI-generated personalized fundraising narratives
-Campaign success prediction
-Multilingual content generation
+## Product Flow
 
-🛠️ Tech Stack
-Frontend: Streamlit
-Backend: Python
-Data Storage: CSV / Local Storage
-Visualization: Streamlit Charts
+1. NGO creates an opportunity  
+2. Volunteers discover + apply  
+3. NGO reviews and selects applicants  
+4. Work gets delivered and tracked  
+5. Impact is visible through dashboard + profile artifacts
 
-🏗️ System Architecture (Conceptual)
-+--------------------+
-|      Frontend      |
-|    (Streamlit)     |
-+--------------------+
-           ↓
-+--------------------+
-|   Matching Logic   |
-|  (Rule-based MVP)  |
-+--------------------+
-           ↓
-+--------------------+
-| Campaign Generator |
-|  (Template-based)  |
-+--------------------+
-           ↓
-+--------------------+
-| Impact Dashboard   |
-+--------------------+
+---
 
-📊 Example Scenario
-NGO posts requirement for a website.
-Platform matches a web development volunteer.
-Volunteer completes task.
-System generates a structured fundraising draft.
-Impact metrics are displayed for review.
-This demonstrates how volunteer effort can directly support campaign readiness.
+## Tech Stack
 
-🔮 Future Scope
-AI-enhanced smart matching
-Donor integration module
-Volunteer certification generation
-CSR partnership dashboard
-Multilingual campaign builder
+- **Frontend:** React + TypeScript + Vite
+- **State Management:** React Context API
+- **Data/Auth:** Firebase (optional), Local Storage fallback
+- **Styling:** Utility-first CSS classes
+- **AI Utility:** Opportunity fit scoring service
 
-👥 Contributors
-1.Manavi Khanna
-2.Sanchi Verma
-3.Sidh Kataria
-4.Tushar Pawar
+---
 
-📌 Vision
-ImpactBridge aims to build a unified ecosystem where volunteer effort, structured storytelling, and measurable outcomes work together to improve NGO scalability.
-<img width="1912" height="911" alt="image" src="https://github.com/user-attachments/assets/9aa7e4f3-405c-4def-ba20-fbfb9c9f5455" />
-<img width="1885" height="914" alt="image" src="https://github.com/user-attachments/assets/89291200-85a0-4615-8cf0-7e94ad37d10b" />
-<img width="1903" height="913" alt="image" src="https://github.com/user-attachments/assets/1ce8d0aa-1659-40d2-bce6-708a54adb2fd" />
-<img width="1887" height="914" alt="image" src="https://github.com/user-attachments/assets/ded2d012-a3a0-4a1f-9fb4-9f697edd1daa" />
+## Getting Started
+
+### 1) Install dependencies
+
+```bash
+npm install
+```
+
+### 2) Run locally
+
+```bash
+npm run dev
+```
+
+### 3) Build for production
+
+```bash
+npm run build
+```
+
+### 4) Preview production build
+
+```bash
+npm run preview
+```
+
+---
+
+## Environment Setup (Optional Firebase)
+
+Create a `.env` file in the root and add:
+
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_DATABASE_URL=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+VITE_FIREBASE_MEASUREMENT_ID=
+```
+
+If Firebase config is missing or unavailable, the app safely runs in **Demo Mode** with local persistence.
+
+---
+
+## Screenshots
+
+<img width="1912" height="911" alt="SocialImpact Hub Screen 1" src="https://github.com/user-attachments/assets/9aa7e4f3-405c-4def-ba20-fbfb9c9f5455" />
+<img width="1885" height="914" alt="SocialImpact Hub Screen 2" src="https://github.com/user-attachments/assets/89291200-85a0-4615-8cf0-7e94ad37d10b" />
+<img width="1903" height="913" alt="SocialImpact Hub Screen 3" src="https://github.com/user-attachments/assets/1ce8d0aa-1659-40d2-bce6-708a54adb2fd" />
+<img width="1887" height="914" alt="SocialImpact Hub Screen 4" src="https://github.com/user-attachments/assets/ded2d012-a3a0-4a1f-9fb4-9f697edd1daa" />
+
+---
+
+## Roadmap
+
+- Smarter AI matching based on volunteer history + project outcomes
+- Campaign narrative generation from completed contributions
+- Donor/CSR partner integrations
+- Multi-language impact storytelling
+
+---
+
+## Contributors
+
+- Manavi Khanna
+- Sanchi Verma
+- Sidh Kataria
+- Tushar Pawar
+
+---
+
+## Vision
+
+Build a unified ecosystem where **people, purpose, and measurable outcomes** come together to help NGOs scale their social impact with confidence.

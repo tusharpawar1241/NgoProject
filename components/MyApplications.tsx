@@ -3,10 +3,12 @@ import React from 'react';
 import { useApp } from '../store';
 
 export const MyApplications: React.FC = () => {
-  const { applications, opportunities } = useApp();
+  const { applications, opportunities, user } = useApp();
 
   // Helper to get opportunity details
   const getOpp = (id: string) => opportunities.find(o => o.id === id);
+
+  const myApplications = applications.filter(app => app.volunteerId === user?.id);
 
   return (
     <div className="max-w-4xl mx-auto py-8 px-4 sm:px-6 lg:ml-64">
@@ -16,8 +18,8 @@ export const MyApplications: React.FC = () => {
       </div>
 
       <div className="space-y-4">
-        {applications.length > 0 ? (
-          applications.map(app => {
+        {myApplications.length > 0 ? (
+          myApplications.map(app => {
             const opp = getOpp(app.opportunityId);
             if (!opp) return null;
 

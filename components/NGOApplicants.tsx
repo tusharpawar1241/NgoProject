@@ -3,16 +3,20 @@ import React, { useState } from 'react';
 import { useApp } from '../store';
 
 export const NGOApplicants: React.FC = () => {
-  const { applications, setApplications, opportunities } = useApp();
+  const { applications, setApplications, opportunities, user } = useApp();
   const [filter, setFilter] = useState<string>('All');
 
   const updateAppStatus = (appId: string, status: 'ACCEPTED' | 'REJECTED') => {
     setApplications(prev => prev.map(a => a.id === appId ? { ...a, status } : a));
   };
 
-  const filteredApps = filter === 'All' 
-    ? applications 
-    : applications.filter(a => a.status === filter);
+  const ngoOpportunityIds = new Set(
+    opportunities.filter(o => o.ngoId === user?.id).map(o => o.id)
+  );
+  const ngoApplications = applications.filter(app => ngoOpportunityIds.has(app.opportunityId));
+  const filteredApps = filter === 'All'
+    ? ngoApplications
+    : ngoApplications.filter(a => a.status === filter);
 
   return (
     <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:ml-64">
